@@ -1,0 +1,28 @@
+server:
+  address: 127.0.0.1
+  port: ${PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+spring:
+  datasource:
+    url: ${BLOG_DB_URL:jdbc:postgresql://localhost:5432/just706}
+    username: ${BLOG_DB_USER:just706}
+    password: ${BLOG_DB_PASSWORD:}
+    hikari:
+      connection-timeout: 5000
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+blog:
+  local-auth-enabled: false
+  github-user-id: ${BLOG_GITHUB_USER_ID:}
+  media-directory: ${BLOG_MEDIA_DIRECTORY:./data/media}
